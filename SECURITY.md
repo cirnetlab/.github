@@ -1,67 +1,71 @@
 # Security Policy
 
-## Security and Safety at CIRNETLAB
+CIRNETLAB is committed to protecting the security, privacy, integrity, and safety of its software, hardware, services, and engineering ecosystem.
 
-CIRNETLAB develops a multi-platform STEM and engineering learning ecosystem spanning circuit design, simulation, scientific computing, programming, embedded systems, physical laboratories, and educational workflows.
-
-Security, privacy, reliability, and physical safety are fundamental engineering requirements. CIRNETLAB distinguishes software correctness from electrical safety and does not treat successful builds, simulations, or RTL tests as proof of safe physical operation.
+This policy applies to all repositories, products, and services maintained by CIRNETLAB. Repository-specific security policies may provide additional requirements.
 
 ## Supported Versions
 
-Security reports are welcome for actively maintained repositories, current development branches, and published releases that are explicitly supported by their maintainers.
+Security reports are accepted for actively maintained repositories, development branches, and supported releases.
 
-Development builds and experimental components, including `0.x` and pre-release versions, may change without notice and must not be assumed production-ready. Archived, superseded, or unsupported versions do not receive guaranteed security updates. Report issues that may also affect maintained versions, and identify the exact affected Git revision, release, or artifact whenever possible.
-
-## Security Scope
-
-Relevant security and safety issues include:
-
-| Domain | Examples |
-| --- | --- |
-| Identity, access, and data | Authentication or authorization bypass, session compromise, privilege escalation, unauthorized access to projects, captures, or educational records. |
-| APIs, contracts, and clients | REST, WebSocket, RPC, schema or NCAP parsing vulnerabilities; injection, unsafe deserialization, replay, and cross-boundary validation failures. |
-| Simulation and execution | Untrusted input handling, worker isolation failures, resource exhaustion, unsafe process execution, or compromised result integrity. |
-| Hardware and embedded systems | Unauthorized device control, unsafe routing or energization, interlock or watchdog bypass, failed Stop, stale permits, or unsafe firmware and bitstream handling. |
-| Supply chain and infrastructure | Compromised dependencies, build or CI/CD workflows, exposed credentials, artifact tampering, integrity verification failures, and insecure deployment configurations. |
-
-Ordinary defects and feature requests without a security, privacy, integrity, or physical safety impact should use the repository's regular issue tracker.
+Experimental, archived, superseded, and unsupported versions are not guaranteed to receive security updates. Development releases should not be considered production-ready unless explicitly designated as such.
 
 ## Reporting a Vulnerability
 
-Use the affected repository's **Security → Advisories → Report a vulnerability** option when GitHub private vulnerability reporting is available. If multiple repositories are affected, submit a single private report to the primary affected repository and identify the other components.
+Please report security vulnerabilities privately.
 
-If private reporting is unavailable, open a minimal public issue requesting a private security contact. Do not include vulnerability details, exploit code, sensitive data, credentials, or hardware safety bypass instructions in that issue. Wait for a private reporting channel before sharing sensitive evidence.
+- For repositories with GitHub Private Vulnerability Reporting enabled, use the **Report a vulnerability** option under the repository's **Security** tab.
+- Otherwise, contact the CIRNETLAB maintainers through an authorized private communication channel. If no private channel is available, open a public issue requesting security contact information without disclosing the vulnerability.
 
-A useful report includes:
+A vulnerability report should include:
 
-- Affected repositories, versions, Git revisions, and artifact digests, if known.
-- A concise description, prerequisites, affected trust boundaries, and potential impact.
-- Minimal, safe reproduction steps and sanitized logs or evidence.
-- For hardware issues, the relevant board, firmware, hardware profile, and observed safety behavior, if safely available.
-- Suggested mitigations or fixes, if available.
+- Affected repository, version, revision, or artifact.
+- Description of the vulnerability and its potential impact.
+- Minimal, safe reproduction steps and relevant sanitized evidence.
+- Proposed mitigation or remediation, if available.
 
-Never include live secrets, personal information, private educational records, or unnecessary third-party data.
+Do not disclose vulnerabilities, exploit code, credentials, confidential information, or sensitive user data through public issues, pull requests, or discussion channels.
 
-## Responsible Research and Physical Safety
+## Security Scope
 
-Conduct research only on systems and hardware you own or are explicitly authorized to test. Prefer isolated environments, synthetic data, virtual stations, and non-energized test setups. Do not disrupt shared services, access other users' data, exceed authorized privileges, or bypass physical protection.
+Security reports may include, but are not limited to:
 
-For Lab-First systems, safety and correctness remain independent. Unknown or unsafe electrical conditions must prevent energization. Hardware routing must not repair or replace a learner's actual circuit wiring. A Stop request is not proof of safe shutdown; unconfirmed cleanup requires quarantine.
+- Authentication, authorization, and access control vulnerabilities.
+- Data exposure, privacy violations, and integrity failures.
+- Application, API, protocol, and execution vulnerabilities.
+- Hardware, firmware, embedded systems, and physical safety vulnerabilities.
+- Dependency, software supply chain, infrastructure, and artifact integrity vulnerabilities.
 
-If a potential physical hazard is identified, stop the affected experiment using approved safety procedures, notify the responsible operator, and report the issue privately. Do not reproduce hazardous conditions on live equipment. Unverified physical capabilities must remain unavailable.
+Issues without security or safety implications should be reported through the appropriate repository issue tracker.
 
-## Coordinated Disclosure
+## Responsible Security Research
 
-Maintainers will aim to acknowledge reports, assess their security and safety impact, coordinate remediation, and communicate relevant mitigations. Response times and patch availability depend on severity, reproducibility, affected components, and maintainer resources; no fixed service-level agreement is promised.
+Security research must be conducted lawfully and within explicitly authorized boundaries. Access to source code, repositories, services, or proprietary materials does not constitute authorization to test or compromise systems.
 
-Please coordinate public disclosure with the maintainers to allow reasonable time for mitigation. Security advisories and reporter credit may be provided where appropriate and with the reporter's consent. This policy does not constitute a bug bounty or authorization to test third-party systems.
+Researchers must avoid service disruption, unauthorized data access, disclosure of confidential information, and damage to software or physical equipment.
 
-## Security Principles
+For hardware and laboratory systems, security research must not compromise electrical protection, safety interlocks, or emergency shutdown mechanisms. Do not reproduce hazardous conditions on energized equipment. Report suspected physical hazards privately and follow approved safety procedures.
 
-CIRNETLAB's engineering practices prioritize least privilege, explicit trust boundaries, bounded execution, canonical contracts, dependency and artifact integrity, reproducible verification, and fail-safe hardware control. Git revisions and SHA-256 digests establish traceability and integrity; they do not alone establish trust or electrical safety.
+Software correctness, simulation results, and successful verification do not independently establish physical safety.
 
-This organization-wide policy applies to repositories maintained by [CIRNETLAB](https://github.com/cirnetlab). Repository-specific policies may add requirements for their respective domains.
+## Coordinated Vulnerability Disclosure
 
-## Repository security baseline
+CIRNETLAB follows a coordinated approach to vulnerability disclosure.
 
-For each maintained repository, owners should review access and MFA, least-privilege workflow permissions, branch protection and review, dependency/advisory monitoring, secret scanning where available, and private vulnerability reporting where supported. Review pinned dependencies and third-party artifacts before releases. Never commit secrets; revoke and rotate exposed credentials, assess affected artifacts, and preserve incident evidence securely. Separate actual vulnerability remediation and settings changes from this documentation policy. Document checks as PASS, FAIL, BLOCKED or NOT_RUN against an exact revision. No security feature is claimed enabled by this document.
+Maintainers aim to acknowledge reports, assess their impact, investigate affected components, and coordinate appropriate remediation. Response and resolution times depend on severity, complexity, and available resources.
+
+Reporters are encouraged to coordinate public disclosure with the maintainers. Security advisories, mitigation guidance, and reporter acknowledgment may be provided where appropriate.
+
+This policy does not establish a bug bounty program, guaranteed response time, or authorization for unrestricted security testing.
+
+## Security Governance
+
+CIRNETLAB prioritizes security-by-design, least privilege, data protection, dependency and artifact integrity, reproducible verification, and fail-safe operation.
+
+Maintainers should review access controls, workflow permissions, branch protection, dependency risks, secret exposure, and vulnerability reporting mechanisms. Suspected credential exposure must be contained and handled securely by authorized owners.
+
+Security controls and physical safety claims must be supported by appropriate verification evidence. This policy does not certify the security or safety of any individual product, release, or deployment.
+
+---
+
+For security inquiries, please contact the maintainers of the [CIRNETLAB organization](https://github.com/cirnetlab).
